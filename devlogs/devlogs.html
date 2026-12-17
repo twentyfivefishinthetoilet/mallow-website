@@ -1,0 +1,53 @@
+<!--
+devlogs def need to have tags. this'll give me an excuse to use js. how different from C can it possibly be?
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* its like comic sans but better */
+        /* also why cant i make comments with "//" anymore like in C? */
+        @import url('https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap');
+    </style>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/cropped_circle_image.png">
+    <title>mallow - devlogs</title>
+</head>
+<body>
+    <!-- the plan is to have one big scrolling whitespace like some newsletter so it's mobile friendly... at some point -->
+    <div class="whitespace">
+        <!-- div full of header elements so its easier to place -->
+        <div class="header">
+            <!-- idk when the "for" keyword is important, i think i'll do fine without it -->
+            <h1 id="header_title">mallow</h1>
+            <p id="header_subtitle">devlogs</p>
+        </div>
+
+        <div class="section" id="what_is_mallow">
+            <div class="section_header">
+                <h1>work in progress - devlogs</h1>
+            </div>
+            <p>
+                another picture of mallow for filler
+            </p>
+            <!-- to group my image caption and image together instead of using a div -->
+            <!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption -->
+            <figure class="section_fig">
+                <img src="assets/motherboard_diagram.png" alt="motherboard_diagram">
+                <figcaption>
+                    REV2 diagram<br>
+                    1: BOOT & RESET buttons<br>
+                    2: USB-C power and programming...<br>
+                    you saw this the first time
+                </figcaption>
+            </figure>
+        </div>
+    <footer>
+        <p>made by @mallow_dev on instagram &nbsp; <a href="../home/home.html">home</a> &nbsp; <a href="../devlogs/devlogs.html">devlogs</a> &nbsp; <a href="https://ko-fi.com/mallowdev">storepage</a></p>   
+    </footer>
+</body>
+</html>

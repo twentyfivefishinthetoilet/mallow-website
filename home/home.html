@@ -1,0 +1,108 @@
+<!--
+i am by NO means a web developer, so that's why im using a bunch of resources, like the ones listed here
+- https://htmlforpeople.com
+- https://www.w3schools.com/htmlcss/
+- https://developer.mozilla.org/en-US/docs/Web/CSS
+i'll add more as time goes on if i use anymore.
+
+i know a little bit of html, css, and js from a class i took a few years ago
+
+what i want this website to have:
+- maybe a newsletter for people to sign up for in case they want updates directly in their inbox?
+    - two tiers: the "important development logs" updates (once per month), and the "every little thing" updates (rants, artwork, etc.), once per week.
+- multiple pages:
+    - a home page explaining what mallow is, what the goal is, and where to find hardware files (some pictures here and there with a drawing of the mascot)
+    - updates/devlogs page (different sections for pcb, programming, other)
+    - a store page displaying what i have on my kofi page 
+        (ko-fi embedded or maybe just images with a link to the storepage?? idk how kofi embeds would even work other than a tip button)
+- idk i'll put other ideas here as time goes on
+
+- i just thought of something (12/16 at 9:33): a suggestion box that runs away from the mouse so nobody can ever catch it
+    maybe unless it's cornered so people can actually suggest stuff
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* its like comic sans but better */
+        /* also why cant i make comments with "//" anymore like in C? */
+        @import url('https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap');
+    </style>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/cropped_circle_image.png">
+    <title>mallow - home</title>
+</head>
+<body>
+    <!-- the plan is to have one big scrolling whitespace like some newsletter so it's mobile friendly... at some point -->
+    <div class="whitespace">
+        <!-- div full of header elements so its easier to place -->
+        <div class="header">
+            <!-- idk when the "for" keyword is important, i think i'll do fine without it -->
+            <h1 id="header_title">mallow</h1>
+            <p id="header_subtitle">home page</p>
+        </div>
+
+        <div class="section" id="what_is_mallow">
+            <div class="section_header">
+                <h1>what is mallow?</h1>
+            </div>
+            <p>
+                tired of the same old retro games? wish there was something NEW to play with the same pixel-y style? ever wanted your games to be physical? well i got just the project for you...
+                <br><br>
+                mallow is an open source game console that i'm making that runs off of real cartridges! this isn't another emulator that plays the same old games,
+                it's a console built on it's own framework that plays games, games that YOU made! 
+            </p>
+            <!-- to group my image caption and image together instead of using a div -->
+            <!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption -->
+            <figure class="section_fig">
+                <img src="assets/example_video.gif" alt="motherboard_diagram">
+                <figcaption>
+                    revision 2 running a cartridge. the animation belongs to Sega's Puyo Puyo series.
+                </figcaption>
+            </figure>
+            <p style="color: #555;">
+                regarding open source: when i know for a fact that mallow is at a good point, i'll release the current revision's files to the public. right now, my github page
+                only has revision 2 cad files, firmware, and circuit board files. revision 2 works, but it lacks a bunch of features: audio, data transfer, sd card support to name a few. 
+            </p>
+        </div>
+
+        <div class="section" id="current_development_status">
+            <div class="section_header">
+                <h2>current development status: REVISION 3!</h2>
+            </div>
+        </div>
+        <hr style="background-color: black; height: 3px; width: 45vw; border-radius: 5px; margin-top: 3%;">
+        <div class="section" id="filler_section">
+            <div class="section_header">
+                <h1>filler rant</h1>
+            </div>
+            <p>
+                I HATE ENGLISH CLASS! this is going to be some filler text about how i genuinely cant stand writing in general. i find learning new languages
+                interesting, dont get me wrong, im learning a new language as i program this html page right now. it's just something about writing anything i consider useless
+                (a personal narrative, a story, a poem, etc.) that sucks the life out of me. and no, it's not a "skill issue", i have an A in the class. it's just a waste of everyone's time.
+                oh, and here's another thing: i feel like it's the same song and dance throughout each grade. you read something, answer questions, do filler work, repeat. WHAT'S THE POINT?!
+                you're not learning new words, neither are we learning etymology, the roots of words and how to find their meaning. just typing this is getting me all worked up about english class bro.
+                english class, language arts, same thing
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nesciunt animi saepe perferendis veritatis error corporis neque sequi consequatur,
+                magnam a mollitia cupiditate deserunt rerum! Placeat, cumque. Et illo amet accusantium. 
+                <br>
+                i have no idea what this means, but maybe if they taught us LATIN, I WOULD KNOW
+            </p>
+            <figure>
+                <img src="assets/dan-hentschel-meltdown.gif" alt="screaming out of hatred">
+                <figcaption>me</figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <footer>
+        <p>made by @mallow_dev on instagram &nbsp; <a href="../home/home.html">home</a> &nbsp; <a href="../devlogs/devlogs.html">devlogs</a> &nbsp; <a href="https://ko-fi.com/mallowdev">storepage</a></p>   
+    </footer>
+</body>
+</html>

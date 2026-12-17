@@ -1,0 +1,172 @@
+.playpen-sans {
+  font-family: "Playpen Sans", cursive;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+/* cursor params for imports: cursor: url(<path>), url(<fallback_path>) x y, default-fallback (usually auto) */
+* {
+    font-family: "Playpen Sans", cursive;
+    cursor: url(../general_assets/mouse.png) 15 2, auto;
+}
+
+/* 
+i dont see a situation where this cursor would never be hover 
+if i do things like this. maybe there can be something like if it has a "hoverable"
+id, then set to hover. if not, then cursor: mouse.png
+*/
+
+/* 
+commenting this out for now until i get <a> tags under control
+*:hover {
+    cursor: url(../general_assets/hover.png) 15 2, auto;
+}
+
+*:active {
+    cursor: url(../general_assets/clicked.png) 15 2, auto;
+}
+*/
+
+body {
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-image */
+    background-image: linear-gradient(to bottom,rgba(255, 32, 255, 0.5), rgba(255, 204, 110, 0.5)), url("../general_assets/mallow_bg.jpg");
+    background-size: 80px auto; /* shrinks the image */
+    animation: scroll_bg 8s linear infinite;
+}
+
+/*
+holy crap, there's animation in css!!
+i knew this, i just didnt know what to title the section, nor did i know how to do this.
+
+notes
+- called with the name (ex. for the background, i call it as:    animation: scroll_bg 10s linear infinite;
+- from and to: represents 0% and 100% of the animation. in this case, it moves the background from 0,0 to the width of the background image
+- add an inbetween keyframe with a percentage from 0-100. maybe used for easing things in and out
+
+that's all i got for now
+*/
+@keyframes scroll_bg {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 80px 0px;
+    }
+}
+
+p {
+    font-weight: 550;
+}
+
+.whitespace {
+    width: 50vw; /* 1 vw, or viewport width, is 1% of visible screen width */
+    /* height: 250vh; /* same thing as vw but viewport height */
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* inner padding */
+    padding: 25px;
+
+    border-radius: 50px;
+
+    background-color: white;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    border: none;
+
+    position: relative;
+
+    /* css shortens repeating hex codes (#000 -> #000000, or #777 -> #777777) */
+    border-bottom: 5px solid #000;  
+
+    width: 45vw;
+    height: 10vh;
+}
+
+#header_title {
+    font-size: 4rem;
+    font-weight: 500;
+    padding-right: 15px;
+}
+
+#header_subtitle {
+    align-self: flex-end;
+    margin-bottom: 5px;
+    margin-left: 10px;
+    margin-right: 10px;
+
+    font-weight: 500;
+    font-size: 1.5em;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 45vw;
+}
+
+/* effects only p elements in the section class */
+.section p {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.section_header {
+    /* so its not so smushed against anything else */
+    margin-top: 15px;
+    /* padding is like inner margin */
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center; /* genuninely surprised that text-align aligned text properly the way i wanted it to */
+    width: 45vw;
+    height: 5vh;
+
+    border-radius: 5px;
+    background-image: linear-gradient(to bottom,rgba(255, 32, 255, 0.5), rgba(255, 204, 110, 0.5)), url("../general_assets/mallow_bg.jpg");
+    background-size: 80px auto; /* shrinks the image */
+    animation: scroll_bg 8s linear infinite;
+}
+
+figure {
+    margin: 25px 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+figcaption {
+    text-align: left;
+    font-style: italic;
+}
+
+.section img {
+    margin: 25px;
+    border-radius: 10px;
+    /* locking the image in the whitespace so it doesnt overflow */
+    /* clamp(min, preferred, max) */
+    /* during testing with images i just realized i probably need to clamp everything else too */
+    width: clamp(25vw, 75%, 45vw);
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+}
