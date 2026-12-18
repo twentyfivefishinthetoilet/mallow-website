@@ -159,7 +159,7 @@ figcaption {
     font-style: italic;
 }
 
-.section img {
+img {
     margin: 25px;
     border-radius: 10px;
     /* locking the image in the whitespace so it doesnt overflow */
@@ -181,7 +181,7 @@ footer a { color: white; }
 /* now that i think about it, i can probably just link 2 css files: general and one specific to the page...
 /* ...i'll do it later */
 
-.devlog_entry {
+.devlog {
     display: flex;
     flex-direction: column;
     align-items: center;

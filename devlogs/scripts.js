@@ -14,6 +14,14 @@ function display_latest_devlog(logs) {
         <p id="" style="display: inline; color: rgb(112, 126, 156);">revision ${devlogs.at(-1).revision}</p>
         <p id="devlog_content">${devlogs.at(-1).content}</p>
     `;
+
+    if (devlogs.at(-1).image_paths?.length > 0) {
+        devlogs.at(-1).image_paths?.forEach(image =>
+            entry.innerHTML += `
+            <img src="${image}" alt="devlogimage">
+            `   
+        )
+    }
     container.appendChild(entry);
 }
 
@@ -30,6 +38,13 @@ function display_all_devlogs(logs) {
             <p id="" style="display: inline; color: rgb(112, 126, 156);">revision ${log.revision}</p>
             <p id="devlog_content">${log.content}</p>
         `;
+        if (log.image_paths?.length > 0) {
+            log.image_paths?.forEach(image =>
+                entry.innerHTML += `
+                <img src="${image}" alt="devlogimage">
+                `   
+            )
+        }
         all_devlogs_container.appendChild(entry);
     });
 }

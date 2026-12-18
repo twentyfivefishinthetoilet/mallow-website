@@ -34,6 +34,8 @@ const devlogs = [
 
         content: `
             DO NOT EAT THE OLD FOOD IN THE FRIDGE. JUST BECAUSE IT LOOKS "FINE" DOESN'T MEAN IT IS.
-        `
+        `,
+
+        image_paths: ["./assets/dan-hentschel-meltdown.gif"]
     },
 ]
