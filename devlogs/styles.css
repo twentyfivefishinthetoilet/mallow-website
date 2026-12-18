@@ -120,6 +120,8 @@ p {
 .section p {
     margin-top: 15px;
     margin-bottom: 15px;
+
+    font-size: x-large;
 }
 
 .section_header {
@@ -169,4 +171,53 @@ figcaption {
 footer {
     display: flex;
     justify-content: center;
+
+    color: white;
+}
+
+footer a { color: white; }
+
+/* everything above this line is from home/styles.css (generic whitespace stuff, background handling, etc). everything below it is custom to this. */
+/* now that i think about it, i can probably just link 2 css files: general and one specific to the page...
+/* ...i'll do it later */
+
+.devlog_entry {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 45vw;
+}
+
+.devlog_header {
+    /* so its not so smushed against anything else */
+    margin-top: 15px;
+    /* padding is like inner margin */
+    padding: 15px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    
+    gap: 5px;
+
+    text-align: center; /* genuninely surprised that text-align aligned text properly the way i wanted it to */
+    width: 45vw;
+    height: 5vh;
+
+    border-radius: 5px;
+    background-image: linear-gradient(to bottom,rgba(80, 125, 221, 0.25), rgba(0, 30, 95, 0.25)), url("../general_assets/mallow_bg.jpg");
+    background-size: 80px auto; /* shrinks the image */
+    animation: scroll_bg 8s linear infinite;
+}
+
+.devlog_header h1, .devlog_header #devlog_date { margin: 0; }
+
+#devlog_content {
+    font-size: x-large;
+    font-weight: 550;
+
+    margin-top: 5px;
 }

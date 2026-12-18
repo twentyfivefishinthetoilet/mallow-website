@@ -27,27 +27,43 @@ devlogs def need to have tags. this'll give me an excuse to use js. how differen
             <p id="header_subtitle">devlogs</p>
         </div>
 
-        <div class="section" id="what_is_mallow">
+        <div class="section" id="what_are_devlogs">
             <div class="section_header">
-                <h1>work in progress - devlogs</h1>
+                <h1>development logs</h1>
             </div>
             <p>
-                another picture of mallow for filler
+                these are little logs each day i work on mallow that list my problems and how i overcame them.
+                it's split up into 3 sections: revision 1, 2, and (current revision) 3. 
             </p>
-            <!-- to group my image caption and image together instead of using a div -->
-            <!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption -->
-            <figure class="section_fig">
-                <img src="assets/motherboard_diagram.png" alt="motherboard_diagram">
-                <figcaption>
-                    REV2 diagram<br>
-                    1: BOOT & RESET buttons<br>
-                    2: USB-C power and programming...<br>
-                    you saw this the first time
-                </figcaption>
-            </figure>
         </div>
+        <hr style="background-color: black; height: 3px; width: 45vw; border-radius: 5px; margin-top: 3%;">
+        
+        <div class="section_header">
+            <h1>latest log:</h1>
+        </div>
+        
+        <div class="devlog_entry" id="latest">
+            <!-- javascript handles this section -->
+            <!-- i just realized the closing tags of comments dont have exclimation marks -->
+            <!-- thats annoying -->
+        </div>
+
+        <div class="section_header">
+            <h1>all entries</h1>
+        </div>
+        <p>(sorting from <b>oldest to latest</b>)</p>
+        
+        <div class="devlog_entry" id="all_devlogs">
+            <!-- javascript handles this section -->
+            <!-- i just realized the closing tags of comments dont have exclimation marks -->
+            <!-- thats annoying -->
+        </div>
+    </div>
     <footer>
         <p>made by @mallow_dev on instagram &nbsp; <a href="../home/home.html">home</a> &nbsp; <a href="../devlogs/devlogs.html">devlogs</a> &nbsp; <a href="https://ko-fi.com/mallowdev">storepage</a></p>   
     </footer>
+
+    <script src="./logs.js"></script>
+    <script src="./scripts.js"></script>
 </body>
 </html>
