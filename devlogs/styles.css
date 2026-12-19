@@ -12,6 +12,7 @@
 * {
     font-family: "Playpen Sans", cursive;
     cursor: url(../general_assets/mouse.png) 15 2, auto;
+    box-sizing: border-box;
 }
 
 /* 
@@ -32,6 +33,8 @@ commenting this out for now until i get <a> tags under control
 */
 
 body {
+    margin: 0;
+    padding: 12px;
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-image */
     background-image: linear-gradient(to bottom,rgba(47, 96, 202, 0.5), rgba(25, 55, 121, 0.774)), url("../general_assets/mallow_bg.jpg");
     background-size: 80px auto; /* shrinks the image */
@@ -63,9 +66,10 @@ p {
 }
 
 .whitespace {
-    width: 50vw; /* 1 vw, or viewport width, is 1% of visible screen width */
+    width: min(100%, 50rem);
     /* height: 250vh; /* same thing as vw but viewport height */
     margin: auto;
+    padding: 25px;
 
     display: flex;
     flex-direction: column;
@@ -79,30 +83,33 @@ p {
     background-color: white;
 }
 
+.header, .section, .section_header, .devlog, .devlog_header {
+    width: 100%;
+}
+
 .header {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     border: none;
 
     position: relative;
+    height: auto;
+    flex-wrap: wrap;
+    padding-bottom: 5px;
 
     /* css shortens repeating hex codes (#000 -> #000000, or #777 -> #777777) */
     border-bottom: 5px solid #000;  
-
-    width: 45vw;
-    height: 10vh;
 }
 
 #header_title {
-    font-size: 4rem;
+    font-size: clamp(2.5rem, 10vw, 4rem);
     font-weight: 500;
     padding-right: 15px;
+    margin: 0;
 }
 
 #header_subtitle {
-    align-self: flex-end;
-    margin-bottom: 5px;
-
+    margin: 0 10px 5px;
     font-weight: 500;
     font-size: 1.5em;
 }
@@ -112,8 +119,6 @@ p {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    width: 45vw;
 }
 
 /* effects only p elements in the section class */
@@ -121,7 +126,7 @@ p {
     margin-top: 15px;
     margin-bottom: 15px;
 
-    font-size: x-large;
+    font-size: clamp(1.1rem, 3.5vw, 1.5rem);;
 }
 
 .section_header {
@@ -136,13 +141,16 @@ p {
     justify-content: center;
 
     text-align: center; /* genuninely surprised that text-align aligned text properly the way i wanted it to */
-    width: 45vw;
-    height: 5vh;
+    height: auto;
 
     border-radius: 5px;
     background-image: linear-gradient(to bottom,rgba(80, 125, 221, 0.5), rgba(0, 30, 95, 0.74)), url("../general_assets/mallow_bg.jpg");
     background-size: 80px auto; /* shrinks the image */
     animation: scroll_bg 8s linear infinite;
+}
+
+.section_header h1 {
+    font-size: clamp(1.4rem, 5vw, 2rem);
 }
 
 figure {
@@ -159,13 +167,22 @@ figcaption {
     font-style: italic;
 }
 
-img {
-    margin: 25px;
+img, .section img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 25px 0;
+
     border-radius: 10px;
-    /* locking the image in the whitespace so it doesnt overflow */
-    /* clamp(min, preferred, max) */
-    /* during testing with images i just realized i probably need to clamp everything else too */
-    width: clamp(25vw, 75%, 45vw);
+}
+
+.divider {
+    background-color: black;
+    height: 3px;
+    width: 100%;
+    border-radius: 5px;
+    margin: 3% 0;
+    border: none;
 }
 
 footer {
@@ -186,8 +203,6 @@ footer a { color: white; }
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    width: 45vw;
 }
 
 .devlog_header {
@@ -204,8 +219,7 @@ footer a { color: white; }
     gap: 5px;
 
     text-align: center; /* genuninely surprised that text-align aligned text properly the way i wanted it to */
-    width: 45vw;
-    height: 5vh;
+    height: auto;
 
     border-radius: 5px;
     background-image: linear-gradient(to bottom,rgba(80, 125, 221, 0.25), rgba(0, 30, 95, 0.25)), url("../general_assets/mallow_bg.jpg");
@@ -223,8 +237,8 @@ footer a { color: white; }
 }
 
 .devlog video {
-    width: 75%;
-    max-width: 45vw;
+    width: 100%;
+    max-width: 100%;
     height: auto;
 }
 

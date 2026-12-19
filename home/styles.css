@@ -10,6 +10,7 @@
 * {
     font-family: "Playpen Sans", cursive;
     cursor: url(../general_assets/mouse.png) 15 2, auto;
+    box-sizing: border-box;
 }
 
 /* 
@@ -30,6 +31,8 @@ commenting this out for now until i get <a> tags under control
 */
 
 body {
+    margin: 0;
+    padding: 12px; /* so the whitespace isn't against screen edge */
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-image */
     background-image: linear-gradient(to bottom,rgba(255, 32, 255, 0.5), rgba(255, 204, 110, 0.5)), url("../general_assets/mallow_bg.jpg");
     background-size: 80px auto; /* shrinks the image */
@@ -61,44 +64,46 @@ p {
 }
 
 .whitespace {
-    width: 50vw; /* 1 vw, or viewport width, is 1% of visible screen width */
+    width: min(100%, 50rem); /* 1 vw, or viewport width, is 1% of visible screen width */
     /* height: 250vh; /* same thing as vw but viewport height */
     margin: auto;
+    padding: 25px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    /* inner padding */
-    padding: 25px;
 
     border-radius: 50px;
 
     background-color: white;
 }
 
+.header, .section, .section_header, .devlog, .devlog_header {
+    width: 100%;
+}
+
 .header {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     border: none;
 
     position: relative;
 
+    height: auto;
+    padding-bottom: 5px;
+    flex-wrap: wrap;
     /* css shortens repeating hex codes (#000 -> #000000, or #777 -> #777777) */
     border-bottom: 5px solid #000;  
-
-    width: 45vw;
-    height: 10vh;
 }
 
 #header_title {
-    font-size: 4rem;
+    font-size: clamp(2.5rem, 10vw, 4rem);
     font-weight: 500;
     padding-right: 15px;
+    margin: 0;
 }
 
 #header_subtitle {
-    align-self: flex-end;
     margin-bottom: 5px;
     margin-left: 10px;
     margin-right: 10px;
@@ -112,8 +117,6 @@ p {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    width: 45vw;
 }
 
 /* effects only p elements in the section class */
@@ -121,7 +124,7 @@ p {
     margin-top: 15px;
     margin-bottom: 15px;
 
-    font-size: x-large;
+    font-size: clamp(1.1rem, 3.5vw, 1.5rem);
 }
 
 .section_header {
@@ -136,13 +139,16 @@ p {
     justify-content: center;
 
     text-align: center; /* genuninely surprised that text-align aligned text properly the way i wanted it to */
-    width: 45vw;
-    height: 5vh;
+    height: auto;
 
     border-radius: 5px;
     background-image: linear-gradient(to bottom,rgba(255, 32, 255, 0.5), rgba(255, 204, 110, 0.5)), url("../general_assets/mallow_bg.jpg");
     background-size: 80px auto; /* shrinks the image */
     animation: scroll_bg 8s linear infinite;
+}
+
+.section_header h1 {
+    font-size: clamp(1.4rem, 5vw, 2rem);
 }
 
 figure {
@@ -159,19 +165,18 @@ figcaption {
     font-style: italic;
 }
 
-.section img {
-    margin: 25px;
+img, .section img {
+    width: 100%;
+    margin: 25px 0;
     border-radius: 10px;
-    /* locking the image in the whitespace so it doesnt overflow */
-    /* clamp(min, preferred, max) */
-    /* during testing with images i just realized i probably need to clamp everything else too */
-    width: clamp(25vw, 75%, 45vw);
+    max-width: 100%;
+    height: auto;
 }
 
 /* https://www.w3schools.com/css/css_grid.asp */
 .button_array {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     gap: 20px; 
     padding: 25px;
     width: 100%;
@@ -179,9 +184,8 @@ figcaption {
 
 .button_array div {
     padding: 10px;
-    font-size: xx-large;
-
     text-align: center;
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
 
     background-image: linear-gradient(to bottom,rgba(255, 104, 235, 0.5), rgba(255, 204, 110, 0.5)), url("../general_assets/mallow_bg.jpg");
     background-size: 80px auto; /* shrinks the image */
@@ -217,6 +221,19 @@ figcaption {
     color: #000;
     text-decoration: none;
     font-weight: bold;
+}
+
+/*
+mainly so i dont need to keep doing 
+<hr style="...">
+*/
+.divider {
+    background-color: black;
+    height: 3px;
+    width: 100%;
+    border-radius: 5px;
+    margin: 3% 0;
+    border: none;
 }
 
 footer {
