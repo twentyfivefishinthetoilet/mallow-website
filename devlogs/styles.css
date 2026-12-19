@@ -221,3 +221,40 @@ footer a { color: white; }
 
     margin-top: 5px;
 }
+
+.devlog video {
+    width: 75%;
+    max-width: 45vw;
+    height: auto;
+}
+
+#devlog_filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px;
+}
+
+#devlog_filters select {
+    font-size: 1rem;
+    font-weight: 600;
+
+    padding: 10px 15px;
+
+    border: 3px solid #2f60ca;
+    border-radius: 10px;
+
+    background-color: white;
+    color: #193779;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+#devlog_filters select:hover {
+    background-color: #eaf0ff;
+}
+
+#devlog_filters select:focus {
+    border-color: #193779;
+}
