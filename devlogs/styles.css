@@ -38,7 +38,7 @@ body {
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-image */
     background-image: linear-gradient(to bottom,rgba(47, 96, 202, 0.5), rgba(25, 55, 121, 0.774)), url("../general_assets/mallow_bg.jpg");
     background-size: 80px auto; /* shrinks the image */
-    animation: scroll_bg 8px linear infinite;
+    animation: scroll_bg 8s linear infinite;
 }
 
 /*
