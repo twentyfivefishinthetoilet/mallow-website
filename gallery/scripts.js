@@ -5,6 +5,8 @@ const lightbox_caption = document.getElementById("lightbox_caption");
 
 const gal = document.querySelector(".gallery");
 
+const sorting_label = document.getElementById("sorting_label");
+
 // image generation from path 
 // creates the figures and figcaptions and stuff
 function display_all_images(data) {
@@ -40,7 +42,25 @@ function display_all_images(data) {
     });
 }
 
-display_all_images(image_data);
+// stole this from devlogs/scripts.js
+function filter_images(){
+    const selected_tag = document.getElementById("tag_filter").value;
+
+    const filtered_logs = image_data.filter(log => {
+        const matches_tag = selected_tag === "all" || log.tags.includes(selected_tag);
+
+        return matches_tag
+    });
+
+    sorting_label.innerHTML = `(sorting by <b>tag "${selected_tag}"</b>)`;
+
+    display_all_images(filtered_logs);
+}
+
+display_all_images(image_data)
+
+
+document.getElementById("tag_filter").addEventListener("change", filter_images);
 
 //closing the lightbox
 lightbox.addEventListener("click", () => {

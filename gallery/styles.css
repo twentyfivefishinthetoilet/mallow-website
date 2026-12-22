@@ -254,3 +254,34 @@ footer {
     text-align: center;
     margin-top: 15px;
 }
+
+#devlog_filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px;
+}
+
+#devlog_filters select {
+    font-size: 1rem;
+    font-weight: 600;
+
+    padding: 10px 15px;
+
+    border: 3px solid rgb(255, 32, 255);
+    border-radius: 10px;
+
+    background-color: white;
+    color: rgb(255, 32, 255);
+
+    outline: none;
+    transition: 0.2s;
+}
+
+#devlog_filters select:hover {
+    background-color: rgb(255, 229, 255);
+}
+
+#devlog_filters select:focus {
+    border-color: rgb(255, 32, 255);
+}
