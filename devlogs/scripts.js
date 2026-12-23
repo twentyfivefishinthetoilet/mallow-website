@@ -19,7 +19,7 @@ function display_latest_devlog(logs) {
     if (devlogs.at(-1).image_paths?.length > 0) {
         devlogs.at(-1).image_paths?.forEach(image =>
             entry.innerHTML += `
-            <img src="${image}" alt="devlogimage">
+            <img id="devlog_img" src="${image}" alt="devlogimage">
             `   
         )
     }
@@ -42,7 +42,7 @@ function display_all_devlogs(logs) {
         if (log.image_paths?.length > 0) {
             log.image_paths?.forEach(image =>
                 entry.innerHTML += `
-                <img src="${image}" alt="devlogimage">
+                <img id="devlog_img" src="${image}" alt="devlogimage">
                 `   
             )
         }

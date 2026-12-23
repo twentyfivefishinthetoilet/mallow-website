@@ -197,7 +197,174 @@ const devlogs = [
             <br><br>
             i attached a video of carbuncle from puyo puyo dancing. the raw binary files of the frames are on my github if, for some odd reason, anyone wants them.
             <br><br>
-            <video style="width=75%" width=1088 height=1936 controls><source src="assets/devlog5.mp4" type="video/mp4">failed to load video</video>
+            <video style="width=75%" width=1088 height=1936 controls><source src="assets/revision2/devlog5.mp4" type="video/mp4">failed to load video</video>
         `,
     },
+    {
+        id: 8,
+        title: "DEVLOG 6: a flop",
+        date: "[late august]",
+        revision: 2,
+
+        tags: ["hardware"],
+
+        content: `
+            **the debug board was... a flop** :frown-wx: 
+            <br>
+            let's get the bad out of the way first:
+            - **the screen won't work and the wires heat up.** i don't know why, i followed the pinout and checked for shorts on the circuit board. only the backlight goes on. i think i might try another raw screen, but plan for another failure and have a slot for a pre-built module. 
+            - **no audio.** i followed the schematic of a pre-built module and, when testing, i couldn't figure out why audio wouldn't come out of the speaker. there are no shorts on the amp, all the pins i used to wire it up are valid. maybe it's a programming issue, or everything i just listed into one. all i know is that i might use another pre-built module for the sake of shipping my project in time. the final version will have an embedded screen and amp, im just starting to get on a strict time frame with only a month left of this challenge. 
+
+            okay, those are the failures. im happy to announce that the buttons and gpio expander work fine! i didn't test out the flash memory yet, as well as the micro sd card slot. a few issues with the pin configuration for the controller (image 4), but so far it's working good. 
+            <br>
+            in short: im going to shoot my shot with another raw screen, but if that doesn't work, im using a pre-built module, as well as the same for the amp. we'll see if the micro sd card works tomorrow when i get the slot in, as well as flash.
+            <br>
+            im almost finished with the breadboard mallow configuration, it's just the pcb that's driving me nuts.
+            <br>
+            ps: the esp32 s3 module on the main board is a temp solution. im getting another s3 wroom 1u, the one without the antenna. 
+            <br>
+            as always, thanks for reading. i hope to come back with good news next devlog
+
+            <video style="width=75%" width=1088 height=1936 controls><source src="assets/revision2/devlog6a.mp4" type="video/mp4">failed to load video</video>
+        `,
+
+        image_paths: ["assets/revision2/devlog6b.webp", "assets/revision2/devlog6c.webp"]
+    },
+    {
+        id: 9,
+        title: "DEVLOG 7: \"final\" board",
+        date: "[late august]",
+        revision: 2,
+
+        tags: ["hardware"],
+
+        content: `
+            **the final circuit board** ... for revision 2 (**edit: LIE!!!!**)
+
+            **CHANGES:**
+            \+ micro sd card wiring 
+            \+ new screen! instead of using the i80 parallel bus, im using a screen in spi mode. there's two fpc connectors: one for the screen, one for touch controls :eyes-hdr: 
+            \+ controller layout and wiring 
+            \+ new game cartridge
+
+            **OTHER:**
+            \+ i made a shell for mallow to show an example of how i want the project to look fully assembled. 
+            \+ PCB ART!!!!!! check the slack art channel if you wanna see it
+            \+ while i wait for these circuit boards to come in, im going to rewrite my program to suit the pcb wiring rather than the breadboard wiring. 
+            \+ i really hope this screen works, because if it doesnt, i dont have a backup plan :face-with-bags-under-eyes:  
+            \+ my mallow neocities website is under construction. i forgot i had that on my circuit board. 
+        `,
+
+        image_paths: ["assets/revision2/devlog7a.webp", "assets/revision2/devlog7b.webp", "assets/revision2/devlog7c.webp", "assets/revision2/devlog7d.webp"]
+    },
+    {
+        id: 10,
+        title: "DEVLOG 8: &lt;no title&gt;",
+        date: "[sometime in september]",
+        revision: 2,
+
+        tags: ["programming"],
+
+        content: `
+            while i wait for my circuit boards, im stuck programming and designing the shell for mallow. this is gonna be a short update because it's not much of an update at all, rather a todo list. 
+            <br>
+
+            **the first screenshot: my todo list**
+            the \`x\` means it's done already, the \`-\` means it's halfway done, and nothing at all means that i have yet to start that. in short, i have to complete some draw functions, lua(?), flash memory, and the sd card (all in the respective order of easy to hard :face-with-bags-under-eyes: ) 
+            <br>
+
+            **the second screenshot: ifdefs**
+            i got inspiration from the TFT_eSPI UserSetup.h file where you uncomment the settings you want. in this case, im just gonna swap back and forth. ifdef just checks if the macro is defined, so \`BREADBOARD\` or \`PCB\` doesnt hold a value. 
+            <br>
+
+            **the third screenshot: new way of handling flash**
+            i connected the CS pins to an mcp23017 since CS is just high or low values. little did i know, this would make using spi lines harder than it already is :tearing_up-wx: 
+
+            flash is easy: set the mcp pin to output, add helper functions to drive the CS pin high or low, call it before every spi transaction. 
+
+            sd cards on the other hand are along the same line now that i think about it. i just say it's a pain because i need to do exactly what i did for the flash memory again, except for sd card commands. time to read through more documentation :face-with-bags-under-eyes: 
+            <br>
+
+            **other:**
+            \+ i think i mentioned this somewhere in my code, but it wouldnt be a shame if the sd card slot doesnt work. i just need it to read from flash memory. i can always flash the game cartridges on my breadboard system.
+            \+ i used carbon for my fancy code screenshots (https://carbon.now.sh)
+        `,
+
+        image_paths: ["assets/revision2/devlog8a.webp", "assets/revision2/devlog8b.webp", "assets/revision2/devlog8c.webp"]
+    },
+    {
+        id: 11,
+        title: "DEVLOG 9: &lt;no title&gt;",
+        date: "[early october]",
+        revision: 2,
+
+        tags: ["hardware"],
+
+        content: `
+            **revision 2.3 update**
+            <br>
+
+            well, i mean, it works! the video shows it running a game cartridge, the second image shows it recognizing that there's no cartridge in the slot (i threw that screen together in krita in under a minute). seems like everything is working great until you look at the mess of tape and jumpers on the back.
+            <br>
+
+            for some reason, the screen wasnt receiving power, and to this day, i still dont know why. the only way i was able to get it to work was by soldering a wire from the voltage regulator output to the screen's LED_A (anode) pin and the general power pin. 
+            <br>
+
+            in the new, and TRULY final circuit board, i tried to make thicker wires. who knows, maybe it was a manufacturing issue, maybe it was some math i dont understand. whatever it was, i hope it works. if it doesnt, i added bare pads for be to easily connect a jumper wire again. 
+            <br>
+
+            i also added an fpc slot for the touch controls cable too. 
+            <br>
+
+            in the meantime, im going to finish up the programming and prototype a basic game for it in raylib. thanks for reading :nod2: 
+        
+            <video style="width=75%" width=1088 height=1936 controls><source src="assets/revision2/devlog9a.mp4" type="video/mp4">failed to load video</video>
+        `,
+
+        image_paths: ["assets/revision2/devlog9b.webp", "assets/revision2/devlog9c.webp"]
+    },
+
+    {
+        id: 12,
+        title: "DEVLOG 10: chassis + power pak",
+        date: ["mid october"],
+        revision: 2, 
+
+        tags: ["hardware"],
+
+        content: `
+            **chassis for mallow + POWER PAK (power supply)**
+            <br>
+
+            the chassis took a bit more than the 5:30 i logged, but i would rather tank some hours than keep turning on lapse every few runs to the 3d printer. 
+            <br>
+
+            back to the model: all of these parts can be disassembled: the controller, the motherboard, and game cartridge. the POWER PAK snaps onto the back. (chose the name POWER PAK because it sounds like something out of the 80s)
+            <br>
+
+            all i need are the electronics (that should ship soon :msn-fingers-crossed: ) then i can ship 
+        `,
+
+        image_paths: ["assets/revision2/devlog10a.webp", "assets/revision2/devlog10b.webp", "assets/revision2/devlog10c.webp", "assets/revision2/devlog10d.webp"]
+    },
+
+    {
+        id: 13,
+        title: "DEVLOG 11: final rev2 update",
+        date: "[late october]",
+        revision: 2,
+
+        tags: ["misc.", "hardware"],
+
+        content: `
+        **final update before shipping**
+
+        mallow has finally been assembled and tested, and everything i programmed it to do is working fine. it can run different cartridges, all the buttons work fine, and the POWER PAK on the back works... decently. look, it's not the prettiest, but it gets the job done. 
+        <br>
+
+        im gonna upload everything to github shortly, throw together a demonstration video, and then i should be ready to ship!
+
+        <video style="width=75%" width=1088 height=1936 controls><source src="assets/revision2/devlog11a.mp4" type="video/mp4">failed to load video</video>
+        `
+    }
 ]

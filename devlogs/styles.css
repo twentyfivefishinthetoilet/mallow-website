@@ -15,13 +15,13 @@
     box-sizing: border-box;
 }
 
-/* 
-i dont see a situation where this cursor would never be hover 
+/*
+i dont see a situation where this cursor would never be hover
 if i do things like this. maybe there can be something like if it has a "hoverable"
 id, then set to hover. if not, then cursor: mouse.png
 */
 
-/* 
+/*
 commenting this out for now until i get <a> tags under control
 *:hover {
     cursor: url(../general_assets/hover.png) 15 2, auto;
@@ -98,7 +98,7 @@ p {
     padding-bottom: 5px;
 
     /* css shortens repeating hex codes (#000 -> #000000, or #777 -> #777777) */
-    border-bottom: 5px solid #000;  
+    border-bottom: 5px solid #000;
 }
 
 #header_title {
@@ -198,7 +198,12 @@ footer a { color: white; }
 /* now that i think about it, i can probably just link 2 css files: general and one specific to the page...
 /* ...i'll do it later */
 
+.devlog_entry {
+    width: 100%;
+}
+
 .devlog {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -215,8 +220,11 @@ footer a { color: white; }
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    
+
     gap: 5px;
+
+    width: 100%;
+    min-width: 0;
 
     text-align: center; /* genuninely surprised that text-align aligned text properly the way i wanted it to */
     height: auto;
@@ -229,11 +237,23 @@ footer a { color: white; }
 
 .devlog_header h1, .devlog_header #devlog_date { margin: 0; }
 
+.devlog_header h1 {
+  overflow-wrap: anywhere;
+}
+
 #devlog_content {
-    font-size: x-large;
+    font-size: clamp(1.1rem, 3.5vw, 1.5rem);
     font-weight: 550;
 
     margin-top: 5px;
+
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#devlog_img {
+    width: 75%;
+    height: auto;
 }
 
 .devlog video {
@@ -272,3 +292,4 @@ footer a { color: white; }
 #devlog_filters select:focus {
     border-color: #193779;
 }
+
