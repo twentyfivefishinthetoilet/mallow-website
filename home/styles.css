@@ -31,12 +31,22 @@ commenting this out for now until i get <a> tags under control
 */
 
 body {
-    margin: 0;
     padding: 12px; /* so the whitespace isn't against screen edge */
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-image */
-    background-image: linear-gradient(to bottom,rgba(255, 32, 255, 0.5), rgba(255, 204, 110, 0.5)), url("../general_assets/mallow_bg.jpg");
+    background-image: linear-gradient(to bottom,rgba(85, 153, 255, 0.356), rgba(85, 153, 255, 0.75)), url("../general_assets/mallow_bg.jpg");
     background-size: 80px auto; /* shrinks the image */
     animation: scroll_bg 8s linear infinite;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
 }
 
 /*
@@ -142,7 +152,7 @@ p {
     height: auto;
 
     border-radius: 5px;
-    background-image: linear-gradient(to bottom,rgba(255, 32, 255, 0.5), rgba(255, 204, 110, 0.5)), url("../general_assets/mallow_bg.jpg");
+    background-image: linear-gradient(to bottom,rgba(85, 153, 255, 0.356), rgba(85, 153, 255, 0.75)), url("../general_assets/mallow_bg.jpg");
     background-size: 80px auto; /* shrinks the image */
     animation: scroll_bg 8s linear infinite;
 }
@@ -238,5 +248,69 @@ mainly so i dont need to keep doing
 
 footer {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+#footerbg {
+    width: 100%;
+    height: auto;
+
+    opacity: 95%;
+    margin-top: auto;
+
+    margin: 0;
+    max-width: 100%;
+    height: auto;
+}
+
+/* gonna put snow all the way down here so i can find it */
+/* also here's a good way to find it: CTRL + F and type SNOW */
+/* see? now you're down here. */
+
+.snow_container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+.snowflake {
+    position: absolute;
+    background-color: rgb(255, 255, 255);
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.5;
+        transform: translateY(100vh);
+    }
+}
+
+@keyframes diagonal-fall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.25;
+        transform: translate(10vw, 100vh);
+    }
 }
