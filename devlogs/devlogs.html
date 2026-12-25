@@ -35,7 +35,6 @@ devlogs def need to have tags. this'll give me an excuse to use js. how differen
                 these are little logs each day i work on mallow that list my problems and how i overcame them.
                 it's split up into 3 sections: revision 1, 2, and (current revision) 3. 
             </p>
-            <p>(currently in the process of importing logs from Stardance. latest logs aren't so "latest".)</p>
         </div>
         <hr class="divider">   
         <div class="section_header">
@@ -68,7 +67,11 @@ devlogs def need to have tags. this'll give me an excuse to use js. how differen
                 <option value="3">revision 3</option>
             </select>
         </div>
-        
+        <div id="pager">
+            <button id="prev">older</button>
+            <span id="counter"></span>
+            <button id="next">newer</button>
+        </div>
         <div class="devlog_entry" id="all_devlogs">
             <!-- javascript handles this section -->
             <!-- i just realized the closing tags of comments dont have exclimation marks -->

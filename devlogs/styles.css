@@ -293,3 +293,62 @@ footer a { color: white; }
     border-color: #193779;
 }
 
+/* devlog carousels */
+.carousel {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel img {
+    flex: 0 0 85%;
+    width: 85%;
+    height: 360px;
+    object-fit: contain;
+    scroll-snap-align: center;
+}
+
+.carousel img:only-child {
+    flex-basis: 100%;
+}
+
+/* pager css so it fits in with the filtering */
+#pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+#pager button {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 15px;
+    border: 3px solid #2f60ca;
+    border-radius: 10px;
+    background-color: white;
+    color: #193779;
+    transition: 0.2
+}
+
+#pager button:hover:enabled {
+    background-color: #eaf0ff;
+}
+
+#pager button:focus-visible {
+    border-color: #193779;
+}
+
+#pager button:disabled {
+    opacity: 0.4;
+}
+
+#counter {
+    min-width: 6ch;
+    text-align: center;
+    font-weight: 600;
+    color: #193779;
+}

@@ -78,4 +78,25 @@ const image_data = [
         figcap: `a draft of revision 3. there's a cool looking tulip on the side because i named this revision "tulip".`,
         tags: ["drawing", "hardware"],
     },
+    {
+        path: "./assets/rev0.png",
+        alt: "rev0.png",
+
+        figcap: `my first ever circuit boards ive designed. the first 2 photos are the front and back of the actual circuit board i ordered.  originally, mallow was going to run off of a raspberry pi zero. there are slots for an ILI9341 display, the pi zero pins, an accelerometer/gyro sensor, and a microphone. in the beginning, i wanted this to be a desktop pet, rather than the game console it's forming into now.`,
+        tags: ["hardware"]
+    },
+    {
+        path: "./assets/rev1.png",
+        alt: "rev1.png",
+
+        figcap: `the FPC connectors were originally for controllers, though it wasn't meant entirely for games. i described mallow as a "multi-purpose handheld device". i wanted it to be something like a Flipper Zero that could play games. `,
+        tags: ["hardware"]
+    },
+    {
+        path: "./assets/rev1_draft.png",
+        alt: "rev1_draft.png",
+
+        figcap: `this is a screenshot of my ideas for controllers and cartridges. fun fact, i actually drew this up when i was on vacation at disney world.`,
+        tags: ["hardware", "drawing"]
+    }
 ]

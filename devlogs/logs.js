@@ -197,7 +197,7 @@ const devlogs = [
             <br><br>
             i attached a video of carbuncle from puyo puyo dancing. the raw binary files of the frames are on my github if, for some odd reason, anyone wants them.
             <br><br>
-            <video style="width=75%" width=1088 height=1936 controls><source src="assets/revision2/devlog5.mp4" type="video/mp4">failed to load video</video>
+            <video style="width=75%; border-radius: 15px;" width=1088 height=1936 controls><source src="assets/revision2/devlog5.mp4" type="video/mp4">failed to load video</video>
         `,
     },
     {
@@ -225,7 +225,7 @@ const devlogs = [
             <br>
             as always, thanks for reading. i hope to come back with good news next devlog
 
-            <video style="width=75%" width=1088 height=1936 controls><source src="assets/revision2/devlog6a.mp4" type="video/mp4">failed to load video</video>
+            <video style="width=75%; border-radius: 15px;" width=1088 height=1936 controls><source src="assets/revision2/devlog6a.mp4" type="video/mp4">failed to load video</video>
         `,
 
         image_paths: ["assets/revision2/devlog6b.webp", "assets/revision2/devlog6c.webp"]
@@ -263,7 +263,7 @@ const devlogs = [
         date: "[sometime in september]",
         revision: 2,
 
-        tags: ["programming"],
+        tags: ["software"],
 
         content: `
             while i wait for my circuit boards, im stuck programming and designing the shell for mallow. this is gonna be a short update because it's not much of an update at all, rather a todo list. 
@@ -318,7 +318,7 @@ const devlogs = [
 
             in the meantime, im going to finish up the programming and prototype a basic game for it in raylib. thanks for reading :nod2: 
         
-            <video style="width=75%" width=1088 height=1936 controls><source src="assets/revision2/devlog9a.mp4" type="video/mp4">failed to load video</video>
+            <video style="width=75%; border-radius: 15px;" width=1088 height=1936 controls><source src="assets/revision2/devlog9a.mp4" type="video/mp4">failed to load video</video>
         `,
 
         image_paths: ["assets/revision2/devlog9b.webp", "assets/revision2/devlog9c.webp"]
@@ -364,7 +364,37 @@ const devlogs = [
 
         im gonna upload everything to github shortly, throw together a demonstration video, and then i should be ready to ship!
 
-        <video style="width=75%" width=1088 height=1936 controls><source src="assets/revision2/devlog11a.mp4" type="video/mp4">failed to load video</video>
+        <video style="width=75%; border-radius: 15px;" width=1088 height=1936 controls><source src="assets/revision2/devlog11a.mp4" type="video/mp4">failed to load video</video>
         `
+    },
+
+    {
+        id: 14,
+        title: "DEVLOG 1: revision 3.0",
+        date: "12/25/26",
+        revision: 3,
+
+        tags: ["hardware", "misc."],
+
+        content: `
+            first off, merry christmas! i realized i never really made an official log explaining how revision 3 is going, and it's a bit hard since im now on my own to do so.
+            
+            i didn't expect the first board to work (this is my first time working with the rp2354b), but it still stings when you waited all this time and then realized you wired something wrong.
+            i didn't pay much attention to the price, since i just got christmas money early, but after blowing nearly 100 bucks on components for one revision, i knew some changes had to be made.
+
+            revision 3.0 has a Raspberry Pi Radio Module 2, some niche rotary encoder, and external flash memory... i don't need those!! i can replace the radio module with an ESP32-C3-MINI-1(?) to
+            communicate to the controller over ESP-NOW or BLE (still didn't decide yet, whichever one is easier.) i can probably find a cheaper rotary enocder for the volume knob, and i flat out
+            don't need external flash at all, as the rp2354b holds 2mb of flash memory built in. i also chose some cheaper options for the controller gyroscope, amp, small things like that.
+
+            as for the screen... im not sure what im going to do. my best bet is going to be buying them in bulk from the manufacturer. 
+
+            ok, costs and stuff out of the way, i also wired everything wrong. i probably fried the chip, given i couldn't get any power from the 1v1 line and somehow stepped up a 5 volt
+            input to 9. seriously, aren't regulators supposed to... regulate it? revision 3.1 will just focus on wiring up the board correctly this time, as well as cutting back on costs and 
+            keeping the same quality. 
+
+            ps. in the image, ignore the flux, im a messy solder-er. 
+        `,
+
+        image_paths: ["assets/revision3/devlog1.jpg"]
     }
 ]
