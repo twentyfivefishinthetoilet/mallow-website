@@ -184,7 +184,9 @@ img, .section img {
 
 footer {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 /* again, the above is just from html/styles.css. im not rewriting all of this!!!!! */
