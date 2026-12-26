@@ -130,7 +130,7 @@ p {
 }
 
 /* effects only p elements in the section class */
-.section p {
+.section p, li {
     margin-top: 15px;
     margin-bottom: 15px;
 
