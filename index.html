@@ -1,12 +1,137 @@
+<!--
+i am by NO means a web developer, so that's why im using a bunch of resources, like the ones listed here
+- https://htmlforpeople.com
+- https://www.w3schools.com/htmlcss/
+- https://developer.mozilla.org/en-US/docs/Web/CSS
+i'll add more as time goes on if i use anymore.
+
+i know a little bit of html, css, and js from a class i took a few years ago
+
+what i want this website to have:
+- maybe a newsletter for people to sign up for in case they want updates directly in their inbox?
+    - two tiers: the "important development logs" updates (once per month), and the "every little thing" updates (rants, artwork, etc.), once per week.
+- multiple pages:
+    - a home page explaining what mallow is, what the goal is, and where to find hardware files (some pictures here and there with a drawing of the mascot)
+    - updates/devlogs page (different sections for pcb, programming, other)
+    - a store page displaying what i have on my kofi page 
+        (ko-fi embedded or maybe just images with a link to the storepage?? idk how kofi embeds would even work other than a tip button)
+- idk i'll put other ideas here as time goes on
+
+- i just thought of something (12/16 at 9:33): a suggestion box that runs away from the mouse so nobody can ever catch it
+    maybe unless it's cornered so people can actually suggest stuff
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=./home/home.html" />
-    <title>mallow - redirect</title>
+    <style>
+        /* its like comic sans but better */
+        /* also why cant i make comments with "//" anymore like in C? */
+        @import url('https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap');
+    </style>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/cropped_circle_image.png">
+    <title>mallow - home</title>
 </head>
 <body>
-    <p>hi, dont panic, im redirecting you to the home page.</p>
+    <!-- the plan is to have one big scrolling whitespace like some newsletter so it's mobile friendly... at some point -->
+    <div class="whitespace">
+        <!-- div full of header elements so its easier to place -->
+        <div class="header">
+            <!-- idk when the "for" keyword is important, i think i'll do fine without it -->
+            <h1 id="header_title">mallow</h1>
+            <p id="header_subtitle">home page</p>
+        </div>
+
+        <div class="section" id="what_is_mallow">
+            <div class="section_header">
+                <h1>what is mallow?</h1>
+            </div>
+            <p>
+                tired of the same old retro games? wish there was something NEW to play with the same pixel-y style? ever wanted your games to be physical? well i got just the project for you...
+                <br><br>
+                mallow is an open source game console that i'm making that runs off of real cartridges! this isn't another emulator that plays the same old games,
+                it's a console built on it's own framework that plays games, games that YOU made! 
+            </p>
+            <!-- to group my image caption and image together instead of using a div -->
+            <!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption -->
+            <figure class="section_fig">
+                <img src="assets/example_video.gif" alt="motherboard_diagram">
+                <figcaption>
+                    revision 2 running a cartridge. the animation belongs to Sega's Puyo Puyo series.
+                </figcaption>
+            </figure>
+            <p style="color: #555;">
+                regarding open source: when i know for a fact that mallow is at a good point, i'll release the current revision's files to the public. right now, my github page
+                only has revision 2 cad files, firmware, and circuit board files. revision 2 works, but it lacks a bunch of features: audio, data transfer, sd card support to name a few. 
+            </p>
+        </div>
+        <hr class="divider">
+        <h1>useful links</h1>
+        <div class="button_array">
+            <!-- i have no idea if wrapping an <a> tag around a div will work -->
+            <a href="/devlogs/">
+                <div id="devlogs_button">
+                    <label for="devlogs_button">devlogs</label>
+                </div>
+            </a>
+            <a href="/shop/">
+                <div id="shop_button">
+                    <label for="shop_button">shop</label>
+                </div>
+            </a>
+            <a href="https://github.com/twentyfivefishinthetoilet/mallow">
+                <div id="github_button">
+                    <label for="github_button">github</label>
+                </div>
+            </a>
+            <a href="/gallery/">
+                <div id="gallery_button">
+                    <label for="gallery_button">gallery</label>
+                </div>
+            </a>
+        </div>
+        <hr class="divider">
+        <div class="section" id="where_are_we_now">
+            <div class="section_header">
+                <h1>where are we now?</h1>
+            </div>
+            <p>
+                right now, i'm on revision 3! there were quite a few bugs and things mallow revision 2 lacked, so now's
+                a better time than ever to add those things. 
+            </p>
+            <h1>AUDIO!</h1>
+            <img src="assets/whatsnew/audio.png" alt="" style="width: 100%;">
+            <p>
+                you know, at some point mallow rev. 2 <i>was</i> supposed to have audio, as well as revision 1. 
+                i just gave up too easily, i made one wrong circuit board and gave up.
+                now i realize that audio is a huge part of game experiences, so now it's coming back indefinitely.
+            </p>
+
+            <h1>BLE AND HDMI!</h1>
+            <p>
+                revision 2 had detachable controllers, but only for the purpose of transferring save data from games to another console. 
+                i decided to keep the detachable controllers so you can use it over bluetooth low energy (either that or ESP-NOW, i didnt decide yet).
+            </p>
+            <img src="assets/whatsnew/hdmi.png" alt="">
+            <p>
+                "oh, but what's the point of having detachable controllers on such a small screen?" i thought of that!<br><br>
+                that's why mallow rev. 3 will have an HDMI-OUT port so you can connect it to any monitor that supports HDMI! sit back and play 
+                your favorite games on the big screen, while keeping the pixel-y feel. i plan on outputting around 640x480, twice the size of the initial 320x240 resolution. 
+            </p>
+        </div>
+    </div>
+
+    <div class="snow_container"></div>
+
+    <footer>
+        <p>made by @mallow_dev on instagram<br><a href="/">home</a> &nbsp; <a href="/devlogs/">devlogs</a> &nbsp; <a href="/shop/">storepage</a></p>  
+        <img id="footerbg" src="./assets/footerbg.png" alt="">
+    </footer>
+
+    <script src="scripts.js"></script>
 </body>
 </html>
