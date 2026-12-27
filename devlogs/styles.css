@@ -1,7 +1,7 @@
 /* if you see repeated comments, it's because i stole the stylesheet from home/styles.css */
 
 .playpen-sans {
-  font-family: "Playpen Sans", cursive;
+  font-family: "Playpen Sans", 'Comic Neue', 'Chalkboard SE', 'Comic Sans MS', sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -10,11 +10,10 @@
 
 /* cursor params for imports: cursor: url(<path>), url(<fallback_path>) x y, default-fallback (usually auto) */
 * {
-    font-family: "Playpen Sans", cursive;
+    font-family: "Playpen Sans", 'Comic Neue', 'Chalkboard SE', 'Comic Sans MS', sans-serif;
     cursor: url(../general_assets/mouse.png) 15 2, auto;
     box-sizing: border-box;
 }
-
 /*
 i dont see a situation where this cursor would never be hover
 if i do things like this. maybe there can be something like if it has a "hoverable"
