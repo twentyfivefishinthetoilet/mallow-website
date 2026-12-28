@@ -1,0 +1,72 @@
+<!--
+it's snowing here too!!
+... i can't be bothered to make another design for the contact page.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* its like comic sans but better */
+        /* also why cant i make comments with "//" anymore like in C? */
+        /* edit: mandella effect i think. it's always been this way */
+        @import url('https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap');
+    </style>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/cropped_circle_image.png">
+    <title>mallow - contact</title>
+</head>
+<body>
+    <!-- the plan is to have one big scrolling whitespace like some newsletter so it's mobile friendly... at some point -->
+    <div class="whitespace">
+        <!-- div full of header elements so its easier to place -->
+        <div class="header">
+            <!-- idk when the "for" keyword is important, i think i'll do fine without it -->
+            <h1 id="header_title">mallow</h1>
+            <p id="header_subtitle">contact page</p>
+        </div>
+
+        <div class="section" id="what_is_mallow">
+            <div class="section_header">
+                <h1>contact me!</h1>
+            </div>
+            <p>
+                got a complaint, an idea, or just want to say hi? shoot me a message at one of these resources below!
+            </p>
+        </div>
+        <div class="button_array">
+            <!-- i STILL have no idea if wrapping an <a> tag around a div will work -->
+            <a href="https://www.instagram.com/mallow_dev/" target="_blank">
+                <div id="insta_button">
+                    <label for="insta_button">instagram</label>
+                </div>
+            </a>
+            <a href="mailto:twentyfivefishinthetoilet@gmail.com">
+                <div id="email_button">
+                    <label for="email_button">email</label>
+                </div>
+            </a>
+            <a href="https://www.tiktok.com/@twentyfivefishint" target="_blank">
+                <div id="tiktok_button">
+                    <label for="tiktok_button">tiktok</label>
+                </div>
+            </a>
+        </div>
+        <p>
+            note: we do not respond to mail via carrier pigeons
+        </p>
+    </div>
+
+    <div class="snow_container"></div>
+
+    <footer>
+        <p>made by @mallow_dev on instagram<br><a href="/">home</a> &nbsp; <a href="/devlogs/">devlogs</a> &nbsp; <a href="/shop/">storepage</a> &nbsp; <a href="/contact/">contact me!</a></p>  
+        <img id="footerbg" src="./assets/footerbg.png" alt="">
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
