@@ -185,7 +185,7 @@ img, .section img {
 /* https://www.w3schools.com/css/css_grid.asp */
 .button_array {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    grid-template-columns: 1fr;
     gap: 20px; 
     padding: 25px;
     width: 100%;
