@@ -1,3 +1,9 @@
+// this is gonna be really experimental, and i might not even keep it: 
+// i always use the animalese.js demo for my animated videos for my characters,
+// so why not try and use it here?
+import { animalese, playSound } from "https://esm.sh/gh/jeff-hykin/animalese@1.0.1.0/animalese.js";
+
+
 // it's probably not worth it to make a whole other logs file like with devlogs
 const dialogues = [
     {label: "favorite song?", text: `Goodbye by Paul McCarteny... What? It was written for Mary Hopkin? I don't care, Paul still wrote it!`},
@@ -18,12 +24,19 @@ function typetext(text) {
 
     typing_timer = setInterval(() => {
         textbox.textContent += text.charAt(i);
+
+        playSound(text.charAt(i), { pitch: 0.9 }).then(() => {
+            console.log("Finished speaking");
+        });
+
         i++;
         if (i % 5 == 0){
             sprite.src = "assets/speak.png";
         } else {
             sprite.src = "assets/idle.png";
         }
+
+
         if (i>=text.length){
             clearInterval(typing_timer); 
             sprite.src = "assets/idle.png";
