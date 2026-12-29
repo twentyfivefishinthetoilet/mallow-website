@@ -1,0 +1,226 @@
+* {
+    font-family: "Playpen Sans", 'Comic Neue', 'Chalkboard SE', 'Comic Sans MS', sans-serif;
+    cursor: url(/general_assets/mouse.png) 15 2, auto;
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    font-family: 'Playpen Sans', cursive;
+}
+
+.scene {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.background {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sprite {
+    position: fixed;
+    bottom: 0;
+    left: 10%;
+    height: 90%;
+}
+
+p, #dialogue_button p {
+    font-weight: 550;
+}
+
+.whitespace {
+    position: fixed;
+
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+
+    width: 35%;
+
+    box-sizing: border-box;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    border-radius: 50px;
+    background: white;
+}
+
+.whitespace p, #dialogue_button p {
+    margin-top: 15px;
+    margin-bottom: 15px;
+
+    font-size: clamp(1.1rem, 3.5vw, 1.65rem);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    border: none;
+
+    position: relative;
+
+    height: auto;
+    padding-bottom: 5px;
+    flex-wrap: wrap;
+    /* css shortens repeating hex codes (#000 -> #000000, or #777 -> #777777) */
+    border-bottom: 5px solid #000;  
+}
+
+.dialogue_box {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+}
+
+#dialogue_text {
+    width: 100%;
+    text-align: center;
+    overflow-wrap: break-word;
+    color: rgb(4, 71, 4);
+}
+
+.button_array button {
+    border: none;
+    border-radius: 5px;
+    padding: 25px 10px;
+    font-size: clamp(1.1rem, 3.5vw, 1.65rem);
+    font-weight: 550;
+    color: #000;
+    background-image: linear-gradient(to bottom, rgba(45, 236, 39, 0.5), rgba(4, 71, 4, 0.74)), url("assets/mallow_bg.jpg");
+    background-size: 80px auto;
+    animation: scroll_bg 8s linear infinite;
+    transition: transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.button_array {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    padding: 25px;
+    margin-top: auto;
+}
+
+/* makes sure the user only hovers with a mouse*/
+@media (hover: hover) {
+    .button_array button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 12px rgba(83, 83, 83, 0.425);
+    }
+}
+
+.button_array button:active { 
+    transform: scale(0.97);
+}
+
+@keyframes scroll_bg {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 80px 0px;
+    }
+}
+
+/* MOBILE LAYOUT!!! */
+@media (max-width: 600px) {
+    .scene {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+    .background { position: absolute; inset: 0; }
+
+    .sprite {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        object-position: bottom;
+    }
+
+    .whitespace {
+        position: relative;
+        inset: auto;
+        width: auto;
+        max-height: 70%;
+        margin: 0 max(10px, env(safe-area-inset-right))
+                max(10px, env(safe-area-inset-bottom))
+                max(10px, env(safe-area-inset-left));
+        padding: 15px;
+        border-radius: 25px;
+    }
+
+    .header { 
+        width: 100%; 
+        justify-content: center; 
+    }
+    .header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+    }
+
+    .dialogue_box { 
+        flex: 0 1 7rem; 
+        align-items: safe center; 
+    
+    }
+    .whitespace p { margin: 8px 0; }
+    #dialogue_text { font-size: clamp(1rem, 4.5vw, 1.25rem); }
+
+    .button_array { padding: 10px 0 0; gap: 12px; }
+    .button_array button { padding: 14px 10px; font-size: 1.1rem; }
+}
+
+/* due to some CHUMPS needing to use their phone in landscape, i have to add this */
+@media (orientation: landscape) and (max-height: 500px) {
+    .whitespace {
+        top: 8px;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        right: max(8px, env(safe-area-inset-right));
+        width: 45%;
+        padding: 10px 15px;
+        border-radius: 25px;
+        overflow-y: auto;
+    }
+
+    .header { flex-shrink: 0; }
+    .header h1 { margin: 0; font-size: 1.3rem; }
+
+    .dialogue_box { flex: 1 0 3.5rem; align-items: safe center; }
+    .whitespace p { margin: 4px 0; }
+    #dialogue_text { font-size: 1rem; }
+
+    .button_array {
+        flex-shrink: 0;
+        padding: 6px 0 0;
+        gap: 6px;
+    }
+
+    .button_array button {
+        padding: 6px 10px;
+        font-size: 0.95rem;
+    }
+}
